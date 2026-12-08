@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KRATOS is a student-built smart farmer safety stick that combines ground-contact vibration and LED lighting for use in snake-prone agricultural fields.">
+  <meta name="theme-color" content="#1d2b21">
+  <title>KRATOS | Smart Farmer Safety Stick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #18241c;
+      --forest: #24392b;
+      --accent: #ed5b2a;
+      --paper: #f3efe3;
+      --paper-deep: #e5decc;
+      --white: #fffdf6;
+      --line: rgba(24, 36, 28, 0.24);
+      --muted: #566158;
+      --display: "Bebas Neue", Impact, sans-serif;
+      --body: "Atkinson Hyperlegible", sans-serif;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.58;
+    }
+
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+      padding: .6rem .9rem;
+      background: var(--white);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+
+    .shell { width: min(calc(100% - 2rem), var(--max)); margin-inline: auto; }
+    .rule { border-top: 1px solid var(--line); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 2.5rem; height: 2px; background: currentColor; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 253, 246, .15);
+      background: rgba(24, 36, 28, .97);
+      color: var(--white);
+    }
+    .nav {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: 1.9rem;
+      line-height: 1;
+      letter-spacing: .07em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a {
+      color: #f6f0e2;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: calc(100svh - 4.5rem);
+      display: grid;
+      align-items: stretch;
+      background: var(--forest);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .hero-inner {
+      width: min(100%, var(--max));
+      margin-inline: auto;
+      display: grid;
+    }
+    .hero-copy {
+      padding: 4.5rem 1rem 3rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-kicker {
+      margin: 0 0 1rem;
+      color: #ffc2a9;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1 {
+      max-width: 8ch;
+      margin-bottom: 1.2rem;
+      font-family: var(--display);
+      font-size: clamp(5.5rem, 24vw, 12.5rem);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: .76;
+      text-transform: uppercase;
+    }
+    .hero-deck {
+      max-width: 38rem;
+      margin: 0 0 2rem;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      line-height: 1.16;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .85rem;
+      min-height: 3.4rem;
+      padding: .75rem 1.1rem;
+      border: 2px solid var(--accent);
+      background: var(--accent);
+      color: #111912;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .button::after { content: "↓"; font-size: 1.25rem; }
+    .button:hover { transform: translateY(-3px); background: transparent; color: var(--white); }
+
+    .hero-figure {
+      min-height: 34rem;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-top: 1px solid rgba(255,255,255,.15);
+      background:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-figure::before {
+      content: "FIELD PROTOTYPE / 01";
+      position: absolute;
+      top: 1.25rem;
+      left: 1rem;
+      color: #b5c0b7;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+    .hero-figure svg { width: min(94%, 500px); height: auto; }
+
+    section { padding: 5.5rem 0; }
+    .section-head { margin-bottom: 3rem; }
+    h2 {
+      max-width: 10ch;
+      margin-bottom: .6rem;
+      font-family: var(--display);
+      font-size: clamp(3.8rem, 11vw, 7.5rem);
+      font-weight: 400;
+      letter-spacing: -.015em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+    h3 { font-size: 1.28rem; line-height: 1.2; }
+    .lede { max-width: 42rem; margin: 0; font-size: 1.22rem; line-height: 1.42; }
+
+    .problem { background: var(--paper); }
+    .problem-grid { display: grid; gap: 3rem; }
+    .problem-copy p { max-width: 43rem; }
+    .problem-note {
+      align-self: end;
+      padding: 1.5rem 0 0 1.5rem;
+      border-top: 6px solid var(--accent);
+      border-left: 1px solid var(--line);
+    }
+    .problem-note strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(3.8rem, 12vw, 7.5rem);
+      font-weight: 400;
+      line-height: .85;
+    }
+    .problem-note span { color: var(--muted); }
+
+    .solution { background: var(--white); }
+    .steps { counter-reset: step; display: grid; border-top: 1px solid var(--ink); }
+    .step {
+      counter-increment: step;
+      position: relative;
+      display: grid;
+      grid-template-columns: 4rem 1fr;
+      gap: .75rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .step::before {
+      content: "0" counter(step);
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+    .step p { margin: .35rem 0 0; color: var(--muted); }
+    .flow-end {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--accent);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .features { background: var(--ink); color: var(--white); }
+    .features .eyebrow { color: #ff936d; }
+    .feature-grid { display: grid; gap: 1px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.22); }
+    .feature {
+      min-height: 15rem;
+      padding: 1.5rem;
+      background: var(--ink);
+    }
+    .feature-num { color: var(--accent); font-family: var(--display); font-size: 2rem; }
+    .feature h3 { margin: 2rem 0 .75rem; font-size: 1.45rem; }
+    .feature p { margin: 0; color: #cbd3cc; }
+    .feature svg { width: 2.4rem; height: 2.4rem; stroke: #ff936d; }
+
+    .impact { background: var(--accent); color: #152019; }
+    .impact .eyebrow { color: #152019; }
+    .impact .eyebrow::before { background: #152019; }
+    .metrics { display: grid; margin-top: 3rem; border-top: 2px solid #152019; }
+    .metric { padding: 1.5rem 0; border-bottom: 1px solid rgba(21,32,25,.5); }
+    .metric strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(4.7rem, 16vw, 9rem);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: .8;
+    }
+    .metric span { display: block; max-width: 20rem; margin-top: .8rem; font-weight: 700; }
+    .impact-note { max-width: 52rem; margin: 2rem 0 0; font-size: .96rem; }
+
+    .limits { background: var(--paper-deep); }
+    .limits-grid { display: grid; gap: 2rem; }
+    .warning {
+      padding: 1.25rem;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    .warning-mark {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      background: var(--accent);
+      font-family: var(--display);
+      font-size: 2rem;
+    }
+    .limits ul { margin: 0; padding: 0; list-style: none; }
+    .limits li { padding: .9rem 0 .9rem 1.5rem; border-bottom: 1px solid var(--line); position: relative; }
+    .limits li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    footer { padding: 3.5rem 0; background: var(--forest); color: var(--white); }
+    .footer-grid { display: grid; gap: 2rem; }
+    .footer-title { font-family: var(--display); font-size: 2.8rem; line-height: 1; letter-spacing: .04em; }
+    .footer-copy p { margin: .25rem 0; }
+    .footer-team { color: #ff936d; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .footer-meta { color: #bdc8bf; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (min-width: 700px) {
+      .shell { width: min(calc(100% - 4rem), var(--max)); }
+      .hero-copy { padding-inline: 2rem; }
+      .hero-figure::before { left: 2rem; }
+      .problem-grid { grid-template-columns: 1.35fr .65fr; align-items: end; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step { grid-template-columns: 4rem 1fr; padding: 1.5rem; border-right: 1px solid var(--line); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .metric { min-height: 15rem; padding: 1.5rem; border-right: 1px solid rgba(21,32,25,.5); }
+      .limits-grid { grid-template-columns: .7fr 1.3fr; align-items: start; }
+      .footer-grid { grid-template-columns: .55fr 1.45fr; }
+    }
+
+    @media (min-width: 980px) {
+      .hero-inner { grid-template-columns: 1.15fr .85fr; min-height: calc(100svh - 4.5rem); }
+      .hero-copy { align-self: center; padding: 5rem 2rem; }
+      .hero-figure { border-top: 0; border-left: 1px solid rgba(255,255,255,.15); }
+      .section-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: end; }
+      .feature-grid { grid-template-columns: 1.25fr .75fr 1fr; }
+      .feature:nth-child(2), .feature:nth-child(5) { min-height: 19rem; }
+      .feature:nth-child(4) { grid-column: span 2; }
+    }
+
+    @media (max-width: 699px) {
+      nav ul { gap: .7rem; }
+      nav li:nth-child(-n+2) { display: none; }
+      .nav { gap: .75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="KRATOS home">KRATOS<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#impact">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Smart farmer safety stick / student prototype</p>
+          <h1 id="hero-title">KRATOS</h1>
+          <p class="hero-deck">A walking stick that turns every ground tap into vibration - with a built-in light for low-visibility field work.</p>
+          <a class="button" href="#solution">See how it works</a>
+        </div>
+        <div class="hero-figure" aria-hidden="true">
+          <svg viewBox="0 0 500 660" role="img">
+            <defs>
+              <pattern id="ticks" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 0v4" fill="none" stroke="#8ca193" stroke-width="1" opacity=".45"/></pattern>
+            </defs>
+            <rect x="20" y="20" width="460" height="620" fill="url(#ticks)" stroke="#718277" stroke-width="1"/>
+            <path d="M230 135c0-45 20-70 58-70 42 0 58 31 58 60 0 26-11 44-34 44-21 0-28-14-28-28" fill="none" stroke="#f3efe3" stroke-width="18" stroke-linecap="round"/>
+            <path d="M230 130L210 565" fill="none" stroke="#f3efe3" stroke-width="20" stroke-linecap="round"/>
+            <rect x="202" y="170" width="40" height="68" fill="#ed5b2a" stroke="#f3efe3" stroke-width="3"/>
+            <rect x="194" y="352" width="45" height="76" fill="#25392c" stroke="#ed5b2a" stroke-width="4"/>
+            <path d="M199 562h20l-4 32h-15z" fill="#ed5b2a"/>
+            <g fill="none" stroke="#ffb499" stroke-width="2">
+              <path d="M242 192h125"/><path d="M238 385h135"/><path d="M217 580h150"/><path d="M227 118H95"/>
+            </g>
+            <g fill="#fffdf6" font-family="Atkinson Hyperlegible, sans-serif" font-size="14" font-weight="700">
+              <text x="362" y="188" font-size="13">BATTERY / CIRCUIT</text><text x="362" y="205" fill="#a9b8ad" font-size="11" font-weight="400">power and control</text>
+              <text x="362" y="381" font-size="13">VIBRATION MOTOR</text><text x="362" y="398" fill="#a9b8ad" font-size="11" font-weight="400">mechanical output</text>
+              <text x="362" y="576" font-size="13">PRESSURE SWITCH</text><text x="362" y="593" fill="#a9b8ad" font-size="11" font-weight="400">ground contact</text>
+              <text x="36" y="113">LED LIGHT</text><text x="36" y="130" fill="#a9b8ad" font-size="11" font-weight="400">low-light visibility</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="problem" aria-labelledby="problem-title">
+      <div class="shell problem-grid">
+        <div class="problem-copy reveal">
+          <p class="eyebrow">01 / The problem</p>
+          <h2 id="problem-title">Hidden danger in the walking path.</h2>
+          <p class="lede">Farmers often move through tall grass, crop fields, bushes and damp areas where snakes may be hard to see.</p>
+          <p>Visual checks and manual precautions are less reliable in the early morning, evening and at night. A farmer may be close to a snake before noticing it - creating a need for a simple, portable safety aid that works during routine field activity.</p>
+        </div>
+        <aside class="problem-note reveal" aria-label="Design constraint">
+          <strong>0</strong>
+          <span>smartphones or internet connections required to operate KRATOS.</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="solution" id="solution" aria-labelledby="solution-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 / Our solution</p>
+            <h2 id="solution-title">Ground contact becomes a warning signal.</h2>
+          </div>
+          <p class="lede">KRATOS combines a familiar walking stick with a pressure switch, vibration motor, battery and LED light.</p>
+        </div>
+        <div class="steps" aria-label="How KRATOS works">
+          <article class="step reveal"><div><h3>The stick touches down</h3><p>The farmer taps the tip against the ground while walking through the field.</p></div></article>
+          <article class="step reveal"><div><h3>The switch closes</h3><p>A micro pressure switch at the tip completes the electronic circuit.</p></div></article>
+          <article class="step reveal"><div><h3>The motor vibrates</h3><p>Mechanical vibration travels through the stick and into the ground.</p></div></article>
+          <article class="step reveal"><div><h3>The path stays visible</h3><p>An LED near the handle lights the immediate walking path in low-light conditions.</p></div></article>
+        </div>
+        <p class="flow-end reveal">Intended effect: nearby snakes may sense the ground vibration and move away from the immediate path.</p>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">03 / Built into the stick</p>
+            <h2 id="features-title">Five practical parts. One portable aid.</h2>
+          </div>
+          <p class="lede">The prototype uses accessible components instead of complex detection hardware.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal"><span class="feature-num">01</span><h3>Ground-contact activation</h3><p>A pressure switch activates the circuit when the stick meets the ground.</p></article>
+          <article class="feature reveal"><span class="feature-num">02</span><h3>Vibration output</h3><p>The motor produces mechanical vibration for the preventive concept.</p></article>
+          <article class="feature reveal"><span class="feature-num">03</span><h3>LED lighting</h3><p>A light near the handle supports walking and inspection in low visibility.</p></article>
+          <article class="feature reveal"><span class="feature-num">04</span><h3>Portable, balanced layout</h3><p>The battery, circuit and motor are placed along the stick to keep it manageable and easy to carry.</p></article>
+          <article class="feature reveal"><span class="feature-num">05</span><h3>Simple electronics</h3><p>The design works without a phone, app or internet connection.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact" id="impact" aria-labelledby="impact-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">04 / Results and impact</p>
+            <h2 id="impact-title">Tested, refined, documented.</h2>
+          </div>
+          <p class="lede">The team verified the prototype’s core functions in controlled conditions and used feedback to improve its grip, wiring, component placement and controls.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric reveal"><strong>6</strong><span>weeks of structured testing, from Week 10 through Week 15</span></div>
+          <div class="metric reveal"><strong>6/6</strong><span>planned testing and refinement milestones marked complete</span></div>
+          <div class="metric reveal"><strong>₹4.8K</strong><span>estimated bill of materials for the documented prototype parts</span></div>
+        </div>
+        <p class="impact-note reveal">Testing covered switch activation, motor operation, LED and battery performance, wiring stability, handling, illumination, portability and controlled field use. No snakes were approached or disturbed.</p>
+      </div>
+    </section>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <div class="shell limits-grid">
+        <div class="warning reveal">
+          <span class="warning-mark" aria-hidden="true">!</span>
+          <p class="eyebrow">Safety note</p>
+          <h2 id="limits-title">Aid, not guarantee.</h2>
+        </div>
+        <div class="reveal">
+          <p class="lede">KRATOS is a supplementary deterrent concept. It is not a proven snake-detection system and cannot guarantee protection from snakebite.</p>
+          <ul>
+            <li>Ground vibrations may not consistently deter snakes.</li>
+            <li>Performance can vary with soil, vibration strength and snake behavior.</li>
+            <li>The LED improves visibility but cannot reveal every hidden snake.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div class="footer-title">KRATOS<span style="color:var(--accent)">.</span></div>
+      <div class="footer-copy">
+        <p>Project by Abhinav Kumar Singh, A. Manu, A. Sai Vaibhav, B. Tarun Reddy</p>
+        <p class="footer-team">Team KRATOS</p>
+        <p class="footer-meta">Department of Computer Science and Engineering<br>KG Reddy College of Engineering and Technology · III Year · 2026-27</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(item => item.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => observer.observe(item));
+    })();
+  </script>
+</body>
+</html>
